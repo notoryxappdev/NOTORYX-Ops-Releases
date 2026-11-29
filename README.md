@@ -26,6 +26,7 @@ Screenshots are from demo mode with made-up nodes, in the BLACKOUT look.
 
 ## Latest
 
+- **[NOTORYX Ops 0.1.28 test 28](../../releases/tag/v0.1.28-test.28)** (28 November 2026): the two sharing cards in Settings are now one, "Share with meshmayhem.org", with two switches (Live activity and 7-day totals, both off until you turn them on) and a status line that says when a switch is ticked but not saved yet
 - **[NOTORYX Ops 0.1.27 test 27](../../releases/tag/v0.1.27-test.27)** (28 November 2026): opt-in network activity summary (Settings › Sharing, off until you turn it on) that adds what the station radio hears to the "NOTORYX network" numbers on meshmayhem.org: packet count, best signal, most hops and short scrambled node IDs, never names, messages, keys or positions
 - **[NOTORYX Ops 0.1.26 test 26](../../releases/tag/v0.1.26-test.26)** (28 November 2026): node telemetry history chart, reachability label on each node, Who Relays Me panel (which repeaters carry the station's traffic), relay attribution on received packets, battery % on nodes, RSSI and SNR on nodes and in the packet log, path trace map view, node clustering on the map, region labels on the map, and a contact-key change warning
 - **[NOTORYX Ops 0.1.24 test 25](../../releases/tag/v0.1.24-test.25)** (27 November 2026): Help › User Guide opens the public guide
