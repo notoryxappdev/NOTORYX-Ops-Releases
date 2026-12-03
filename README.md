@@ -45,6 +45,7 @@ The **[user guide](USER_GUIDE.md)** covers installing on a Pi, Mac or Docker, ev
 |---|---|
 | `notoryx-ops-<version>-pi.tar.gz` | Raspberry Pi or other Debian-based Linux. Unpack, then `sudo ./install.sh` (and `./kiosk.sh` for a touchscreen) |
 | `notoryx-ops-<version>-mac.zip` | Mac. Needs Python 3.10+ from python.org. Unsigned: right-click the app and choose Open the first time |
+| `notoryx-ops-<version>-windows.zip` | Windows. Unzip and run `NOTORYX Ops.exe`; the dashboard opens in your browser. Unsigned, so Windows may ask you to confirm the first time. New in 0.1.30 and not yet tried on a real PC |
 | `notoryx-ops-<version>-docker.zip` | Docker. Unzip, then `docker compose up -d` |
 | `notoryx_ops-<version>-py3-none-any.whl` | Any computer with Python 3.10+: `pip install` it, then `notoryx-ops run --open` |
 | `notoryx-ops-<version>-source.tar.gz` | Source code (MIT, except the Meshtastic add-on, which is GPL-3.0) |
