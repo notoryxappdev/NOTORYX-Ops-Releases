@@ -26,6 +26,7 @@ Screenshots are from demo mode with made-up nodes, in the BLACKOUT look.
 
 ## Latest
 
+- **[NOTORYX Ops 0.1.36 test 36](https://gitlab.com/notoryx1/notoryx-ops-releases/-/releases/v0.1.36-test.36)** (14 December 2026): a MeshCore message you send shows straight away on the Channels page and says when it has been heard back, a dot marks channels with new messages, the Meshtastic chat updates one message at a time (add-on 0.1.7), and the Mac app keeps its log small. The "not heard back yet" state is not yet tried on real radios
 - **[NOTORYX Ops 0.1.35 test 35](https://gitlab.com/notoryx1/notoryx-ops-releases/-/releases/v0.1.35-test.35)** (12 December 2026): on the Channels page the message list scrolls inside its own box and opens on the newest message, so the send box is always in view
 - **[NOTORYX Ops 0.1.34 test 34](https://gitlab.com/notoryx1/notoryx-ops-releases/-/releases/v0.1.34-test.34)** (12 December 2026): alerts can go to phones through ntfy, each dashboard page loads when first opened, background checks pause while the tab is hidden, and a map pack fix for Windows
 - **[NOTORYX Ops 0.1.33 test 33](https://gitlab.com/notoryx1/notoryx-ops-releases/-/releases/v0.1.33-test.33)** (4 December 2026): an Update available notice in the sidebar when a newer version or add-on update is out, and a fix for a Desktop folder prompt that some Macs showed when the app started
@@ -38,7 +39,7 @@ Screenshots are from demo mode with made-up nodes, in the BLACKOUT look.
 - **[NOTORYX Ops 0.1.26 test 26](../../releases/tag/v0.1.26-test.26)** (28 November 2026): node telemetry history chart, reachability label on each node, Who Relays Me panel (which repeaters carry the station's traffic), relay attribution on received packets, battery % on nodes, RSSI and SNR on nodes and in the packet log, path trace map view, node clustering on the map, region labels on the map, and a contact-key change warning
 - **[NOTORYX Ops 0.1.24 test 25](../../releases/tag/v0.1.24-test.25)** (27 November 2026): Help › User Guide opens the public guide
 - **[NOTORYX Ops 0.1.23 test 24](../../releases/tag/v0.1.23-test.24)** (27 November 2026): Find a route lists the radio's contacts
-- **Meshtastic add-on 0.1.6**, included with each of these
+- **Meshtastic add-on 0.1.7**, included with each of these
 
 ## User guide
 
