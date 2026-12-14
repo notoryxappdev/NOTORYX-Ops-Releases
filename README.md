@@ -26,6 +26,7 @@ Screenshots are from demo mode with made-up nodes, in the BLACKOUT look.
 
 ## Latest
 
+- **[NOTORYX Ops 0.1.38 test 38](https://gitlab.com/notoryx1/notoryx-ops-releases/-/releases/v0.1.38-test.38)** (14 December 2026): the Channels page names hashtag channels the station hears but has no key for, from a built-in list of common names and from names you type. A name is shown only when it really unlocks a stored packet, and found channels get an Add button. Private channels cannot be named
 - **[NOTORYX Ops 0.1.37 test 37](https://gitlab.com/notoryx1/notoryx-ops-releases/-/releases/v0.1.37-test.37)** (14 December 2026): when the station can read a channel but the station radio does not have it, the Channels page says so and shows an Add to radio button, so you can send there after one click. Not yet tried on a real radio
 - **[NOTORYX Ops 0.1.36 test 36](https://gitlab.com/notoryx1/notoryx-ops-releases/-/releases/v0.1.36-test.36)** (14 December 2026): a MeshCore message you send shows straight away on the Channels page and says when it has been heard back, a dot marks channels with new messages, the Meshtastic chat updates one message at a time (add-on 0.1.7), and the Mac app keeps its log small. The "not heard back yet" state is not yet tried on real radios
 - **[NOTORYX Ops 0.1.35 test 35](https://gitlab.com/notoryx1/notoryx-ops-releases/-/releases/v0.1.35-test.35)** (12 December 2026): on the Channels page the message list scrolls inside its own box and opens on the newest message, so the send box is always in view
