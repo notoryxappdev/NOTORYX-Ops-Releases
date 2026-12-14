@@ -26,6 +26,7 @@ Screenshots are from demo mode with made-up nodes, in the BLACKOUT look.
 
 ## Latest
 
+- **[NOTORYX Ops 0.1.37 test 37](https://gitlab.com/notoryx1/notoryx-ops-releases/-/releases/v0.1.37-test.37)** (14 December 2026): when the station can read a channel but the station radio does not have it, the Channels page says so and shows an Add to radio button, so you can send there after one click. Not yet tried on a real radio
 - **[NOTORYX Ops 0.1.36 test 36](https://gitlab.com/notoryx1/notoryx-ops-releases/-/releases/v0.1.36-test.36)** (14 December 2026): a MeshCore message you send shows straight away on the Channels page and says when it has been heard back, a dot marks channels with new messages, the Meshtastic chat updates one message at a time (add-on 0.1.7), and the Mac app keeps its log small. The "not heard back yet" state is not yet tried on real radios
 - **[NOTORYX Ops 0.1.35 test 35](https://gitlab.com/notoryx1/notoryx-ops-releases/-/releases/v0.1.35-test.35)** (12 December 2026): on the Channels page the message list scrolls inside its own box and opens on the newest message, so the send box is always in view
 - **[NOTORYX Ops 0.1.34 test 34](https://gitlab.com/notoryx1/notoryx-ops-releases/-/releases/v0.1.34-test.34)** (12 December 2026): alerts can go to phones through ntfy, each dashboard page loads when first opened, background checks pause while the tab is hidden, and a map pack fix for Windows
