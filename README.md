@@ -2,14 +2,17 @@
 
 # NOTORYX Ops releases
 
-Downloads for NOTORYX Ops, a MeshCore network dashboard and infrastructure station for a Raspberry Pi, a Mac (as its own app window) or Docker.
+Downloads for NOTORYX Ops, a MeshCore network dashboard and infrastructure station for a Raspberry Pi, a Linux PC, a Mac (as its own app window), Windows or Docker.
 
 ![Live map with range rings and the live packet feed](images/screenshots/live-map-rings.png)
 
 - **Live map:** packets from the station radio and MQTT observers drawn as routes as they arrive, a 24-hour replay, range rings, faded stale nodes and an ignore list. Plus a packet feed with a decoder, a node list, observer health and analytics with a prefix clash check.
 - **Channels and SARNEG:** channel messages, with click-to-decode for SARNEG messages from the NOTORYX phone apps. The code word stays in your browser. Decoding only; SARNEG is not encryption. [What SARNEG is](https://meshmayhem.org/notoryx/#sarneg).
-- **Fleet:** health, history and alerts (Discord or webhook) for the repeaters you own, plus bulk settings that show current values before anything is sent.
+- **Fleet:** health, history and alerts (Discord, ntfy or webhook) for the repeaters you own, plus bulk settings that show current values before anything is sent.
 - **Coverage and planning:** measured coverage, terrain coverage around any spot, a link profile with line of sight and a signal budget, relay suggestions on high ground, and predictions tuned against links the station has actually heard. Elevation comes from free Copernicus data, downloaded once per area.
+- **SOS alarm and team status:** an SOS, Need help or Pick me up from the NOTORYX phone apps fills every open dashboard page until an operator acknowledges it. The Field work page shows each team member's latest check-in and who is overdue.
+- **Messages:** direct messages on MeshCore, and on Meshtastic and Reticulum with the optional add-ons, in one inbox.
+- **Go dark:** one switch stops the station transmitting and cuts every outgoing connection. It keeps receiving.
 - **Field work:** hazard reports (flooded road, fallen tree, power line down and more) sent and received as plain channel messages any MeshCore app can read, teams on their own private channels with position tracks, and a phone survey mode that keeps working with no signal.
 - **Integrations:** optional accounts with viewer, operator and admin roles, GeoJSON and GPX exports, Prometheus metrics, a read-only public map (off by default), Home Assistant sensors over MQTT and a PostgreSQL archive.
 - **Reach:** test the mesh from the station radio: who can hear me, trace route through repeaters you pick, and find a route to any node, drawn on a map.
@@ -26,22 +29,29 @@ Screenshots are from demo mode with made-up nodes, in the BLACKOUT look.
 
 ## Latest
 
-- **[NOTORYX Ops 0.1.38 test 38](https://gitlab.com/notoryx1/notoryx-ops-releases/-/releases/v0.1.38-test.38)** (14 December 2026): the Channels page names hashtag channels the station hears but has no key for, from a built-in list of common names and from names you type. A name is shown only when it really unlocks a stored packet, and found channels get an Add button. Private channels cannot be named
-- **[NOTORYX Ops 0.1.37 test 37](https://gitlab.com/notoryx1/notoryx-ops-releases/-/releases/v0.1.37-test.37)** (14 December 2026): when the station can read a channel but the station radio does not have it, the Channels page says so and shows an Add to radio button, so you can send there after one click. Not yet tried on a real radio
-- **[NOTORYX Ops 0.1.36 test 36](https://gitlab.com/notoryx1/notoryx-ops-releases/-/releases/v0.1.36-test.36)** (14 December 2026): a MeshCore message you send shows straight away on the Channels page and says when it has been heard back, a dot marks channels with new messages, the Meshtastic chat updates one message at a time (add-on 0.1.7), and the Mac app keeps its log small. The "not heard back yet" state is not yet tried on real radios
-- **[NOTORYX Ops 0.1.35 test 35](https://gitlab.com/notoryx1/notoryx-ops-releases/-/releases/v0.1.35-test.35)** (12 December 2026): on the Channels page the message list scrolls inside its own box and opens on the newest message, so the send box is always in view
-- **[NOTORYX Ops 0.1.34 test 34](https://gitlab.com/notoryx1/notoryx-ops-releases/-/releases/v0.1.34-test.34)** (12 December 2026): alerts can go to phones through ntfy, each dashboard page loads when first opened, background checks pause while the tab is hidden, and a map pack fix for Windows
-- **[NOTORYX Ops 0.1.33 test 33](https://gitlab.com/notoryx1/notoryx-ops-releases/-/releases/v0.1.33-test.33)** (4 December 2026): an Update available notice in the sidebar when a newer version or add-on update is out, and a fix for a Desktop folder prompt that some Macs showed when the app started
-- **[NOTORYX Ops 0.1.32 test 32](https://gitlab.com/notoryx1/notoryx-ops-releases/-/releases/v0.1.32-test.32)** (4 December 2026): Plan a repeater on the Link map (click a spot and see which nodes gain a backup route), prefix clash alerts only for your own repeaters, a second login try on a fresh route when a repeater does not answer, the last real neighbour list with its age, Sync clock always shown for a repeater with a saved password, forecasts that say how many readings they rest on, and linked stations that show at once with a private key per station. The login retry and Sync clock are not yet tried on real radios
-- **[NOTORYX Ops 0.1.31 test 31](https://gitlab.com/notoryx1/notoryx-ops-releases/-/releases/v0.1.31-test.31)** (4 December 2026): battery forecasts on My fleet (time left, whether a solar repeater recharges every day, and a warning 48 hours before a battery runs out or when one stops recharging), repeater clock checks read from adverts at no airtime cost with a Sync clock button, two new Mesh Doctor checks (Batteries and Repeater clocks), and Linked stations: stations that share a group code see one list of every repeater, so a repeater you can't reach shows the reading from a station that can. Shared data is encrypted with the group code before it leaves the computer. Forecasts are estimates from voltage. Sync clock and linked stations are not yet checked on real radios
-- **[NOTORYX Ops 0.1.30 test 30](https://gitlab.com/notoryx1/notoryx-ops-releases/-/releases/v0.1.30-test.30)** (3 December 2026): Mesh Doctor (a grade for your mesh with what to fix first), a link map with single points of failure, a time machine on the Live map (replay up to a week), relay planner suggestions that check they can reach your repeaters, a setup guide for new stations, a station that restarts itself and tidies its own storage, a visual polish pass, and a Windows download. Not yet checked on real radios
-- **[NOTORYX Ops 0.1.29 test 29](https://gitlab.com/notoryx1/notoryx-ops-releases/-/releases/v0.1.29-test.29)** (3 December 2026): the Update button now looks here on GitLab. Coming from 0.1.28 or older, install this or a newer version by hand once
+**On 0.1.29 to 0.1.38? Install the newest version by hand once.** Those versions look for updates in an old place that stops at 0.1.38, so they say they are up to date when they aren't. From 0.1.40 on, updates come from this page.
+
+- **[NOTORYX Ops 0.1.44 test 44](../../releases/tag/v0.1.44-test.44)** (21 December 2026): Need help and Pick me up check-ins and the coded SOS beacon from NOTORYX PRO now raise the SOS alarm (earlier versions missed them), and SOS drills are marked as drills. Radio sharing asks before letting a device in and no longer gives out the radio's private key. If you already use sharing, your app is refused once after updating: allow it in Settings › Radio, then connect again. Also a resilience trend on the Link map, and Stop station shuts down cleanly on Windows. The SOS and sharing changes are not yet tested on real radios
+- **[NOTORYX Ops 0.1.43 test 43](../../releases/tag/v0.1.43-test.43)** (19 December 2026): Reticulum add-on 0.1.1, whose tab says when the station's address stamp is ready
+- **[NOTORYX Ops 0.1.42 test 42](../../releases/tag/v0.1.42-test.42)** (19 December 2026): the sidebar lists every loaded add-on, and Settings shows the whole list of USB radios
+- **[NOTORYX Ops 0.1.41 test 41](../../releases/tag/v0.1.41-test.41)** (19 December 2026): Linux desktop packages, Meshtastic direct messages with delivery receipts, the new Reticulum add-on, one inbox for every network, a status for each source that tells down from quiet, and optional NOAA weather radar (US only, off by default). Meshtastic direct messages and the Reticulum add-on are not yet tested on real radios
+- **[NOTORYX Ops 0.1.40 test 40](../../releases/tag/v0.1.40-test.40)** (17 December 2026): the SOS alarm, the team status board, the Go dark switch, and packet details with the path drawn on the live map. Updates now come from this page. Not yet tested on real radios
+- **[NOTORYX Ops 0.1.38 test 38](../../releases/tag/v0.1.38-test.38)** (14 December 2026): the Channels page names hashtag channels the station hears but has no key for, from a built-in list of common names and from names you type. A name is shown only when it really unlocks a stored packet, and found channels get an Add button. Private channels cannot be named
+- **[NOTORYX Ops 0.1.37 test 37](../../releases/tag/v0.1.37-test.37)** (14 December 2026): when the station can read a channel but the station radio does not have it, the Channels page says so and shows an Add to radio button, so you can send there after one click. Not yet tried on a real radio
+- **[NOTORYX Ops 0.1.36 test 36](../../releases/tag/v0.1.36-test.36)** (14 December 2026): a MeshCore message you send shows straight away on the Channels page and says when it has been heard back, a dot marks channels with new messages, the Meshtastic chat updates one message at a time (add-on 0.1.7), and the Mac app keeps its log small. The "not heard back yet" state is not yet tried on real radios
+- **[NOTORYX Ops 0.1.35 test 35](../../releases/tag/v0.1.35-test.35)** (12 December 2026): on the Channels page the message list scrolls inside its own box and opens on the newest message, so the send box is always in view
+- **[NOTORYX Ops 0.1.34 test 34](../../releases/tag/v0.1.34-test.34)** (12 December 2026): alerts can go to phones through ntfy, each dashboard page loads when first opened, background checks pause while the tab is hidden, and a map pack fix for Windows
+- **[NOTORYX Ops 0.1.33 test 33](../../releases/tag/v0.1.33-test.33)** (4 December 2026): an Update available notice in the sidebar when a newer version or add-on update is out, and a fix for a Desktop folder prompt that some Macs showed when the app started
+- **[NOTORYX Ops 0.1.32 test 32](../../releases/tag/v0.1.32-test.32)** (4 December 2026): Plan a repeater on the Link map (click a spot and see which nodes gain a backup route), prefix clash alerts only for your own repeaters, a second login try on a fresh route when a repeater does not answer, the last real neighbour list with its age, Sync clock always shown for a repeater with a saved password, forecasts that say how many readings they rest on, and linked stations that show at once with a private key per station. The login retry and Sync clock are not yet tried on real radios
+- **[NOTORYX Ops 0.1.31 test 31](../../releases/tag/v0.1.31-test.31)** (4 December 2026): battery forecasts on My fleet (time left, whether a solar repeater recharges every day, and a warning 48 hours before a battery runs out or when one stops recharging), repeater clock checks read from adverts at no airtime cost with a Sync clock button, two new Mesh Doctor checks (Batteries and Repeater clocks), and Linked stations: stations that share a group code see one list of every repeater, so a repeater you can't reach shows the reading from a station that can. Shared data is encrypted with the group code before it leaves the computer. Forecasts are estimates from voltage. Sync clock and linked stations are not yet checked on real radios
+- **[NOTORYX Ops 0.1.30 test 30](../../releases/tag/v0.1.30-test.30)** (3 December 2026): Mesh Doctor (a grade for your mesh with what to fix first), a link map with single points of failure, a time machine on the Live map (replay up to a week), relay planner suggestions that check they can reach your repeaters, a setup guide for new stations, a station that restarts itself and tidies its own storage, a visual polish pass, and a Windows download. Not yet checked on real radios
+- **[NOTORYX Ops 0.1.29 test 29](../../releases/tag/v0.1.29-test.29)** (3 December 2026): updates came from a different place from this version until 0.1.38 (see the note at the top of this list)
 - **[NOTORYX Ops 0.1.28 test 28](../../releases/tag/v0.1.28-test.28)** (28 November 2026): the two sharing cards in Settings are now one, "Share with meshmayhem.org", with two switches (Live activity and 7-day totals, both off until you turn them on) and a status line that says when a switch is ticked but not saved yet
 - **[NOTORYX Ops 0.1.27 test 27](../../releases/tag/v0.1.27-test.27)** (28 November 2026): opt-in network activity summary (Settings › Sharing, off until you turn it on) that adds what the station radio hears to the "NOTORYX network" numbers on meshmayhem.org: packet count, best signal, most hops and short scrambled node IDs, never names, messages, keys or positions
 - **[NOTORYX Ops 0.1.26 test 26](../../releases/tag/v0.1.26-test.26)** (28 November 2026): node telemetry history chart, reachability label on each node, Who Relays Me panel (which repeaters carry the station's traffic), relay attribution on received packets, battery % on nodes, RSSI and SNR on nodes and in the packet log, path trace map view, node clustering on the map, region labels on the map, and a contact-key change warning
 - **[NOTORYX Ops 0.1.24 test 25](../../releases/tag/v0.1.24-test.25)** (27 November 2026): Help › User Guide opens the public guide
 - **[NOTORYX Ops 0.1.23 test 24](../../releases/tag/v0.1.23-test.24)** (27 November 2026): Find a route lists the radio's contacts
-- **Meshtastic add-on 0.1.7**, included with each of these
+- **Add-ons with 0.1.44:** Meshtastic 0.1.8 and Reticulum 0.1.1
 
 ## User guide
 
@@ -52,6 +62,8 @@ The **[user guide](USER_GUIDE.md)** covers installing on a Pi, Mac or Docker, ev
 | File | For |
 |---|---|
 | `notoryx-ops-<version>-pi.tar.gz` | Raspberry Pi or other Debian-based Linux. Unpack, then `sudo ./install.sh` (and `./kiosk.sh` for a touchscreen) |
+| `notoryx-ops-<version>-linux.deb` | Debian, Ubuntu, Mint or Raspberry Pi OS with a desktop. Install it, then open NOTORYX Ops from the applications menu |
+| `notoryx-ops-<version>-linux.tar.gz` | Any other Linux desktop. Unpack, then run `./install.sh` (no sudo) |
 | `notoryx-ops-<version>-mac.zip` | Mac. Needs Python 3.10+ from python.org. Unsigned: right-click the app and choose Open the first time |
 | `notoryx-ops-<version>-windows.zip` | Windows. Unzip and run `NOTORYX Ops.exe`; the dashboard opens in your browser. Unsigned, so Windows may ask you to confirm the first time. New in 0.1.30 and not yet tried on a real PC |
 | `notoryx-ops-<version>-docker.zip` | Docker. Unzip, then `docker compose up -d` |
@@ -73,6 +85,10 @@ pip install notoryx_ops_meshtastic-<version>-py3-none-any.whl
 
 On the Mac app that environment is `~/Library/Application Support/NOTORYX Ops/venv`. The add-on is GPL-3.0 because it uses the Meshtastic Python library; NOTORYX Ops itself is MIT and works without it. Meshtastic® is a registered trademark of Meshtastic LLC; this add-on is not affiliated with Meshtastic LLC.
 
+## Reticulum add-on (optional)
+
+`notoryx_ops_reticulum-<version>-py3-none-any.whl` gives the station a Reticulum address and end-to-end encrypted LXMF direct messages. It stays off until an admin turns it on. The easiest way to install either add-on is **Settings → Updates and add-ons** in the dashboard. The add-on's own code is MIT. It installs Reticulum and LXMF, which are under the Reticulum License.
+
 ## Status
 
 Test builds. What has been checked on real hardware:
@@ -85,7 +101,7 @@ Test builds. What has been checked on real hardware:
 - **Reach:** who can hear the station and traces through one and two repeaters.
 - **SARNEG decoding:** checked on the installed 0.1.8 Mac build with demo messages (not yet with messages heard over the air).
 
-Not yet checked on hardware: Find a route, the kiosk script on a Pi, teams on the radio, and applying settings templates through the add-on.
+Not yet checked on hardware: the SOS alarm with messages from the phone apps, radio sharing with device approval, Meshtastic direct messages, the Reticulum add-on, Find a route, the kiosk script on a Pi, teams on the radio, and applying settings templates through the add-on.
 
 ## Problems or ideas
 
