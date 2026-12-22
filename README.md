@@ -18,7 +18,7 @@ Downloads for NOTORYX Ops, a MeshCore network dashboard and infrastructure stati
 - **Reach:** test the mesh from the station radio: who can hear me, trace route through repeaters you pick, and find a route to any node, drawn on a map.
 - **Offline maps and kiosk:** the station keeps the map tiles it shows and downloads whole areas ahead of time (MBTiles export and import), and `/kiosk` turns a Pi with a touchscreen into a desk or wall screen.
 - **Privacy:** the Station page lists everything that can leave the station and whether it's on. Every build fails if code can reach the network without being on that list, or if anything that sends radio data is on by default.
-- **Looks:** BLACKOUT, Aurora, Ember, Nebula, Graphite and Sandstone.
+- **Looks:** BLACKOUT, Aurora, Ember, Nebula, Graphite, Sandstone and Holiday.
 
 | | |
 |---|---|
@@ -31,6 +31,7 @@ Screenshots are from demo mode with made-up nodes, in the BLACKOUT look.
 
 **On 0.1.29 to 0.1.38? Install the newest version by hand once.** Those versions look for updates in an old place that stops at 0.1.38, so they say they are up to date when they aren't. From 0.1.40 on, updates come from this page.
 
+- **[NOTORYX Ops 0.1.45 test 45](../../releases/tag/v0.1.45-test.45)** (21 December 2026): a Holiday theme, picked with the other looks in Settings
 - **[NOTORYX Ops 0.1.44 test 44](../../releases/tag/v0.1.44-test.44)** (21 December 2026): Need help and Pick me up check-ins and the coded SOS beacon from NOTORYX PRO now raise the SOS alarm (earlier versions missed them), and SOS drills are marked as drills. Radio sharing asks before letting a device in and no longer gives out the radio's private key. If you already use sharing, your app is refused once after updating: allow it in Settings › Radio, then connect again. Also a resilience trend on the Link map, and Stop station shuts down cleanly on Windows. The SOS and sharing changes are not yet tested on real radios
 - **[NOTORYX Ops 0.1.43 test 43](../../releases/tag/v0.1.43-test.43)** (19 December 2026): Reticulum add-on 0.1.1, whose tab says when the station's address stamp is ready
 - **[NOTORYX Ops 0.1.42 test 42](../../releases/tag/v0.1.42-test.42)** (19 December 2026): the sidebar lists every loaded add-on, and Settings shows the whole list of USB radios
@@ -51,11 +52,11 @@ Screenshots are from demo mode with made-up nodes, in the BLACKOUT look.
 - **[NOTORYX Ops 0.1.26 test 26](../../releases/tag/v0.1.26-test.26)** (28 November 2026): node telemetry history chart, reachability label on each node, Who Relays Me panel (which repeaters carry the station's traffic), relay attribution on received packets, battery % on nodes, RSSI and SNR on nodes and in the packet log, path trace map view, node clustering on the map, region labels on the map, and a contact-key change warning
 - **[NOTORYX Ops 0.1.24 test 25](../../releases/tag/v0.1.24-test.25)** (27 November 2026): Help › User Guide opens the public guide
 - **[NOTORYX Ops 0.1.23 test 24](../../releases/tag/v0.1.23-test.24)** (27 November 2026): Find a route lists the radio's contacts
-- **Add-ons with 0.1.44:** Meshtastic 0.1.8 and Reticulum 0.1.1
+- **Add-ons with 0.1.45:** Meshtastic 0.1.8 and Reticulum 0.1.1
 
 ## User guide
 
-The **[user guide](USER_GUIDE.md)** covers installing on a Pi, Mac or Docker, every page and setting, airtime and security. In the Mac app it's under **Help → NOTORYX Ops User Guide**.
+The **[user guide](USER_GUIDE.md)** covers installing on a Pi, Linux, Mac, Windows or Docker, every page and setting, airtime and security. In the Mac app it's under **Help → NOTORYX Ops User Guide**.
 
 ## Which file
 
