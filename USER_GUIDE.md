@@ -73,9 +73,11 @@ Everything is stored in a settings file you can also edit by hand. The main part
 | `[station]` | Name, web port, `host`, `admin_token`, how long to keep packets, `stale_after_hours` (0 = off, 1, 6, 24, 72 or 168) |
 | `[radio]` | `transport` = `serial`, `ble`, `tcp` or `none`, plus the port, Bluetooth address or TCP host |
 | `[channels]` | Channel keys to decrypt: `"public"`, `"#hashtag"` or `"Name=32 hex digits"` |
-| `[fleet]` | Poll interval (minimum 5 minutes), spacing between repeaters, quiet hours, low battery volts, expected firmware |
+| `[airtime]` | Seconds each radio may transmit per hour and per 24 hours |
+| `[fleet]` | Timed checks on or off, poll interval (minimum 5 minutes), spacing between repeaters, quiet hours, low battery volts, expected firmware |
 | `[alerts]` | Discord webhook URL, ntfy topic URL (phone notifications) and access token, generic webhook URL and its signing secret |
-| `[[mqtt]]` | One block per broker that carries observer packets |
+| `[[mqtt]]` | One block per broker that carries observer packets. `transport` is `tcp` or `websockets` (with `ws_path`) |
+| `[[corescope]]` | One block per CoreScope server: `name`, `url`, and `seed_nodes` to add its node list to the map |
 | `[share]` | Radio sharing: `enabled`, `host` (where to listen), `port`, and the `allowed` and `denied` device addresses |
 | `[integrations]` | Public map, metrics token, and the two sharing switches `stats_push` and `network_share` (both `false` until you turn them on) |
 
@@ -109,7 +111,56 @@ Restart the station after editing the file by hand.
 
 ## Airtime
 
-Every fleet request goes over the air. By default each repeater is polled every 30 minutes with 20 seconds between repeaters. A poll is a login plus a status request (asked once more if the first reply never comes); firmware is read once a day and neighbours every 6 hours. Raise `poll_minutes` on a busy mesh.
+**A new station is receive-only.** It transmits when someone sends a message or presses a button, and at no other time until you turn something on. These are the things that can transmit by themselves:
+
+| What | When it sends | On a new station |
+|---|---|---|
+| Timed repeater checks | Every `poll_minutes`, for each repeater you own | Off. Settings → Fleet and alerts |
+| Meshtastic bridge (add-on) | When it hears a message on a linked channel | Off. The Meshtastic page |
+| Reticulum announcements (add-on) | Every 30 minutes while the add-on is on. Over the network, unless your own Reticulum config uses a radio | Off with the add-on |
+
+A station set up before this change keeps its settings. If it already transmits by itself, a notice says what, once.
+
+**The budget.** The Station page shows how long each radio has transmitted in the last hour and the last 24 hours. To start with, a radio may use 36 seconds in any hour (1%) and 432 in any 24 hours (0.5%). Change it in Settings → Fleet and alerts. **Setting both numbers to 0 turns the budget off.** On European bands the duty-cycle limit still applies then. When a budget is spent, the timed checks and the bridge pause until some of it is free again, and every page says so. What people send is never held back, and an SOS, a call for help or an all clear still crosses the bridge, even past the bridge's own messages-per-minute limit: they are counted, and the page shows how far over the budget the radio is.
+
+**Where the figures come from.** A MeshCore radio with recent firmware counts its own transmit time, which includes everything it sends, such as delivery receipts. The station reads that counter every few minutes. Without it, the time is an estimate from the LoRa settings and the packet size, and the page says **Estimated**. A Meshtastic radio reports the share of the last hour it transmitted, including packets it relays for others. That is shown beside the station's own estimate and checked against the region's limit only.
+
+**What isn't covered.** Radio firmware sends some things by itself, such as delivery receipts and a Meshtastic radio's own node info. The station can't pause those. An app using radio sharing isn't paused either, but what it sends is counted.
+
+Every fleet request goes over the air. When timed checks are on, each repeater is polled every 30 minutes by default, with 20 seconds between repeaters. A poll is a login plus a status request (asked once more if the first reply never comes); firmware is read once a day and neighbours every 6 hours. Raise `poll_minutes` on a busy mesh.
+
+**When a repeater counts as quiet.** Only for something it did or didn't do itself, never because the station stopped asking:
+
+- It didn't answer a check made since it was last heard, and hasn't been heard for `quiet_hours`.
+- It used to send adverts regularly (at least three in the last 14 days) and has missed them for twice its longest usual gap, while the station was hearing other traffic. This works with timed checks off.
+- A **watch-only** repeater is never asked, so `quiet_hours` without hearing it is enough.
+
+Otherwise a repeater that was last heard longer ago shows **Not checked lately**, and Home Assistant shows it as unknown. The My fleet and Station pages say since when timed checks have been off or paused, and why. When the airtime budget pauses them you get one warning, at most once a day; it clears when a full round gets through. With a budget too small for every repeater, each round starts with the ones checked longest ago.
+
+## Frequency hopping (FHSS)
+
+**Settings → Radio → Frequency hopping (FHSS)** turns hopping on or off on the station's own radio. The switch appears once the radio is connected, and only an admin can use it. The radio needs the [MeshCore FHSS firmware](https://meshmayhem.org/fhss/firmware/); with any other firmware the dashboard says the radio can't hop and changes nothing.
+
+**Switch the whole group.** Every radio that should talk to the station needs the FHSS firmware, the same plan, and hopping turned on. While the station radio hops, the dashboard can't hear or reach radios that aren't hopping, repeaters included. Turn hopping off to hear them again.
+
+Turning it on uses the plan already saved on the radio, which the card shows. The state comes from the radio itself:
+
+| State | Meaning |
+|---|---|
+| Off | The radio stays on its fixed frequency |
+| Searching | Looking for other hopping radios |
+| Alone | Hopping, but no other hopping radio heard yet |
+| Locked | In step with at least one other hopping radio |
+| Leader | This radio sets the timing for its group. The dashboard doesn't set this mode |
+
+Good to know:
+
+- The radio remembers the setting, so it hops again after a restart. If it couldn't save it, or didn't say, the card tells you.
+- A hopping radio sends short timing beacons by itself: every few seconds while it is alone, less often in a group. They aren't in the airtime figures, and the airtime budget and Go dark don't stop them. Turning hopping on is refused while the station is dark; turning it off is allowed.
+- Timed repeater checks keep running. Checks of repeaters that aren't hopping fail, and the alerts say why that may be. Turn the checks off if your repeaters don't hop.
+- An app using radio sharing can't switch hopping, and the switch is locked while one is connected.
+- The coverage model uses the frequency under Settings → Coverage model, not the hopping plan.
+- You are responsible for using a plan that your local radio rules allow. The dashboard doesn't check that.
 
 ## Security
 
@@ -136,11 +187,12 @@ Every fleet request goes over the air. By default each repeater is polled every 
 **What an app can't do through sharing.** These commands never reach the radio, whichever device sends them. Use USB or Bluetooth for them:
 
 - Read or replace the radio's private key. The station also drops any private key the radio sends.
+- Sign data with the radio's private key. A signature stays valid after you remove the device, so an app's signed posts don't work through sharing.
 - Change the Bluetooth PIN. The app sees the PIN as 0.
 - Factory reset.
 - CLI commands (MeshCore 1.18 and newer), because they can change the PIN and read the radio's Wi-Fi password.
 
-Everything else works, so an allowed app can read messages and channel keys, send as this radio, sign data with its identity, change its contacts, channels and radio settings, and reboot it. Allow only devices you trust with that.
+Everything else works, so an allowed app can read messages and channel keys, send as this radio, change its contacts, channels and radio settings, and reboot it. Allow only devices you trust with that.
 
 ## What the station sends out
 
@@ -253,4 +305,13 @@ It doesn't move control, change polling or send anything, and it can't promise t
 
 ## Observer messages over MQTT
 
-The station reads JSON messages with the raw packet in `raw` (or `hex`, `payload`, `data`, `packet`), and optional `SNR`, `RSSI`, `origin` and `origin_id`. Plain hex message bodies work too. Messages marked `"direction": "tx"` are skipped. The default topic filter is `meshcore/+/+/packets`.
+The station reads JSON messages with the raw packet in `raw` (or `hex`, `payload`, `data`, `packet`), and optional `SNR`, `RSSI`, `origin` and `origin_id`. Plain hex message bodies work too. Messages marked `"direction": "tx"` are skipped. The default topics are `meshcore/+/+/packets` and `meshcore/+/+/status`; the status messages say when an observer goes offline.
+
+**Setting one up:** in Settings › MQTT brokers, press **Add a broker** and enter its address. A link such as `wss://mqtt.example.org/mqtt` sets the connection type, port and encryption for you. Brokers that only take WebSockets work too. **Test** signs in, listens for 4 seconds and says what it heard or why it failed, before you save anything. Once saved, the card shows whether the broker is connected, when the last packet came, and any topic the broker refused. The station only reads: it publishes nothing to these brokers.
+
+A broker added before 0.1.47 keeps the topics it was saved with. Add `meshcore/+/+/status` on a new line to see its observers go offline.
+
+## CoreScope servers
+
+In Settings › CoreScope servers, pick a known server or press **Add another address**. When the station has a position, the nearest servers are listed first, measured to the middle of the area each one covers. **Test** checks that the server's packets can be read and its live feed opens, and shows how busy it is.
+
