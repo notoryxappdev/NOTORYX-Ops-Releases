@@ -31,6 +31,7 @@ Screenshots are from demo mode with made-up nodes, in the BLACKOUT look.
 
 **On 0.1.29 to 0.1.38? Install the newest version by hand once.** Those versions look for updates in an old place that stops at 0.1.38, so they say they are up to date when they aren't. From 0.1.40 on, updates come from this page.
 
+- **[NOTORYX Ops 0.1.48 test 48](../../releases/tag/v0.1.48-test.48)** (30 December 2026): the new optional Community add-on, with forums and a group chat on the station for people you invite by link. Members see only the community, never the station's pages. Live updates also stop within about 25 seconds for an account that is turned off. The Community add-on is not yet tested with several people over a network, or on a Raspberry Pi
 - **[NOTORYX Ops 0.1.47 test 47](../../releases/tag/v0.1.47-test.47)** (28 December 2026): Settings shows whether each MQTT broker and CoreScope server is connected, with a Test button to try one before saving it, MQTT over WebSockets, and three more known CoreScope servers (CT Mesh, Long Island Mesh and CNJ Mesh). It also brings everything from 0.1.46, which was never published on its own: new stations only transmit when asked to, an airtime budget (existing stations get it too), a frequency hopping (FHSS) switch, and radio sharing that no longer signs data for the connected app. The hopping, sharing and airtime changes are not yet tested with real radios, and neither is a real MeshCore MQTT broker
 - **[NOTORYX Ops 0.1.45 test 45](../../releases/tag/v0.1.45-test.45)** (21 December 2026): a Holiday theme, picked with the other looks in Settings
 - **[NOTORYX Ops 0.1.44 test 44](../../releases/tag/v0.1.44-test.44)** (21 December 2026): Need help and Pick me up check-ins and the coded SOS beacon from NOTORYX PRO now raise the SOS alarm (earlier versions missed them), and SOS drills are marked as drills. Radio sharing asks before letting a device in and no longer gives out the radio's private key. If you already use sharing, your app is refused once after updating: allow it in Settings › Radio, then connect again. Also a resilience trend on the Link map, and Stop station shuts down cleanly on Windows. The SOS and sharing changes are not yet tested on real radios
@@ -53,7 +54,7 @@ Screenshots are from demo mode with made-up nodes, in the BLACKOUT look.
 - **[NOTORYX Ops 0.1.26 test 26](../../releases/tag/v0.1.26-test.26)** (28 November 2026): node telemetry history chart, reachability label on each node, Who Relays Me panel (which repeaters carry the station's traffic), relay attribution on received packets, battery % on nodes, RSSI and SNR on nodes and in the packet log, path trace map view, node clustering on the map, region labels on the map, and a contact-key change warning
 - **[NOTORYX Ops 0.1.24 test 25](../../releases/tag/v0.1.24-test.25)** (27 November 2026): Help › User Guide opens the public guide
 - **[NOTORYX Ops 0.1.23 test 24](../../releases/tag/v0.1.23-test.24)** (27 November 2026): Find a route lists the radio's contacts
-- **Add-ons with 0.1.47:** Meshtastic 0.1.9 and Reticulum 0.1.2
+- **Add-ons with 0.1.48:** Community 0.1.0, Meshtastic 0.1.9 and Reticulum 0.1.2
 
 ## User guide
 
@@ -89,7 +90,17 @@ On the Mac app that environment is `~/Library/Application Support/NOTORYX Ops/ve
 
 ## Reticulum add-on (optional)
 
-`notoryx_ops_reticulum-<version>-py3-none-any.whl` gives the station a Reticulum address and end-to-end encrypted LXMF direct messages. It stays off until an admin turns it on. The easiest way to install either add-on is **Settings → Updates and add-ons** in the dashboard. The add-on's own code is MIT. It installs Reticulum and LXMF, which are under the Reticulum License.
+`notoryx_ops_reticulum-<version>-py3-none-any.whl` gives the station a Reticulum address and end-to-end encrypted LXMF direct messages. It stays off until an admin turns it on. The easiest way to install any add-on is **Settings → Updates and add-ons** in the dashboard. The add-on's own code is MIT. It installs Reticulum and LXMF, which are under the Reticulum License.
+
+## Community add-on (optional)
+
+`notoryx_ops_community-<version>-py3-none-any.whl` adds forums and a group chat to the station, for people you invite. It needs NOTORYX Ops 0.1.48 or newer. Install it under **Settings → Updates and add-ons**, turn accounts on under **Settings → Accounts**, then open **Community** and make an invite link.
+
+- Nothing is transmitted on a radio or sent to the internet. People reach it in a browser, over the station's own network.
+- Posts aren't encrypted: whoever runs the station computer can read them, including private boards.
+- Use HTTPS if people join over a network you don't trust.
+- Make invite links from the address your members will use. A link made at `localhost` works only on that computer.
+- Chat messages are erased after 7 days. **Go dark** doesn't close the community.
 
 ## Status
 
