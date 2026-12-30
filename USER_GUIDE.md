@@ -254,6 +254,18 @@ Pick a **check-in interval** for a team (15 minutes to 24 hours) to be warned wh
 - **Add-ons:** Meshtastic direct messages and remote admin are refused. The Reticulum add-on stops completely, including local-network discovery, and starts again on Go live. Messages still on their way are marked not delivered.
 - **What it can't stop:** things a radio's own firmware sends by itself, such as the acknowledgement of a direct message, or a Meshtastic radio passing on packets. For full radio silence, power the radio off.
 
+## Community add-on
+
+Forums and a group chat for people you invite. It stays on the station: nothing is transmitted or sent to the internet.
+
+1. Turn accounts on in **Settings › Accounts**.
+2. Open **Community** under Add-ons, then **Invites**. Open the page at the station's network address first, because the link uses the address you're on.
+3. Set how many people can use the link and for how many days, then copy it. It's shown once.
+
+Whoever opens the link picks a name and password and becomes a **member**. Members see only the community, never the station's pages. Viewers, operators and admins can use it too. Operators and admins add boards, choose who sees them, pin and lock topics, and remove posts.
+
+Posts aren't encrypted: whoever runs the station computer can read them. More in [the README](README.md#community-add-on-optional).
+
 ## Reticulum
 
 The optional Reticulum add-on gives the station a Reticulum address and LXMF direct messages. An admin installs it from **Settings → Updates and add-ons**, where test builds offer it beside the Meshtastic add-on (or with `pip install ./addons/reticulum` from the source). It is off until an admin opens **Messages → Reticulum → Settings** and turns it on.
