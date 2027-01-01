@@ -325,5 +325,15 @@ A broker added before 0.1.47 keeps the topics it was saved with. Add `meshcore/+
 
 ## CoreScope servers
 
-In Settings › CoreScope servers, pick a known server or press **Add another address**. When the station has a position, the nearest servers are listed first, measured to the middle of the area each one covers. **Test** checks that the server's packets can be read and its live feed opens, and shows how busy it is.
+In Settings › CoreScope servers, pick one of the known public servers, grouped by area, or press **Add another address**. When the station has a position, the nearest servers are listed first, measured to the middle of the area each one covers. **Test** checks that the server's packets can be read and its live feed opens, and shows how busy it is.
 
+## Meshtastic servers
+
+See Meshtastic nodes from public Meshview and Malla servers around the world, on the Live map and the Nodes page. You need NOTORYX Ops 0.1.50 and the Meshtastic add-on 0.2.0 or newer, but no Meshtastic radio.
+
+In Settings › Meshtastic servers, pick a known server or type the address of another one. It is tried first, then saved right away, without the page's Save button. You can add up to 12.
+
+- **Read only.** The station reads each server's node list every 5 minutes. Nothing from the station or its radio is sent, and nothing is transmitted. Go dark stops the reading.
+- **Which nodes:** those the server heard in the last day. Malla servers only give the nodes that have a position. Packets and links aren't read.
+- **Your own radio comes first.** What it heard is never replaced; a server only fills in what is missing. A node that only a server lists says which one.
+- Remote admin and direct messages still only offer the nodes your own radio knows.

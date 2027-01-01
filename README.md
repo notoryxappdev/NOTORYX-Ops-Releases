@@ -31,6 +31,8 @@ Screenshots are from demo mode with made-up nodes, in the BLACKOUT look.
 
 **On 0.1.29 to 0.1.38? Install the newest version by hand once.** Those versions look for updates in an old place that stops at 0.1.38, so they say they are up to date when they aren't. From 0.1.40 on, updates come from this page.
 
+- **[NOTORYX Ops 0.1.50 test 50](../../releases/tag/v0.1.50-test.50)** (1 January 2027): public servers from around the world to pick from a list, 37 CoreScope servers for MeshCore and, new, 33 Meshview and Malla servers for Meshtastic, whose nodes show on the map without a Meshtastic radio. Needs the Meshtastic add-on 0.2.0. Not yet tried with a real Meshtastic radio or on a Raspberry Pi
+- **[NOTORYX Ops 0.1.49 test 49](../../releases/tag/v0.1.49-test.49)** (31 December 2026): bulk repeater settings say Confirmed, Rejected or Unknown, and alerts that can't be sent are kept and tried again for a day. Not yet tried with a real repeater
 - **[NOTORYX Ops 0.1.48 test 48](../../releases/tag/v0.1.48-test.48)** (30 December 2026): the new optional Community add-on, with forums and a group chat on the station for people you invite by link. Members see only the community, never the station's pages. Live updates also stop within about 25 seconds for an account that is turned off. The Community add-on is not yet tested with several people over a network, or on a Raspberry Pi
 - **[NOTORYX Ops 0.1.47 test 47](../../releases/tag/v0.1.47-test.47)** (28 December 2026): Settings shows whether each MQTT broker and CoreScope server is connected, with a Test button to try one before saving it, MQTT over WebSockets, and three more known CoreScope servers (CT Mesh, Long Island Mesh and CNJ Mesh). It also brings everything from 0.1.46, which was never published on its own: new stations only transmit when asked to, an airtime budget (existing stations get it too), a frequency hopping (FHSS) switch, and radio sharing that no longer signs data for the connected app. The hopping, sharing and airtime changes are not yet tested with real radios, and neither is a real MeshCore MQTT broker
 - **[NOTORYX Ops 0.1.45 test 45](../../releases/tag/v0.1.45-test.45)** (21 December 2026): a Holiday theme, picked with the other looks in Settings
@@ -54,7 +56,7 @@ Screenshots are from demo mode with made-up nodes, in the BLACKOUT look.
 - **[NOTORYX Ops 0.1.26 test 26](../../releases/tag/v0.1.26-test.26)** (28 November 2026): node telemetry history chart, reachability label on each node, Who Relays Me panel (which repeaters carry the station's traffic), relay attribution on received packets, battery % on nodes, RSSI and SNR on nodes and in the packet log, path trace map view, node clustering on the map, region labels on the map, and a contact-key change warning
 - **[NOTORYX Ops 0.1.24 test 25](../../releases/tag/v0.1.24-test.25)** (27 November 2026): Help › User Guide opens the public guide
 - **[NOTORYX Ops 0.1.23 test 24](../../releases/tag/v0.1.23-test.24)** (27 November 2026): Find a route lists the radio's contacts
-- **Add-ons with 0.1.48:** Community 0.1.0, Meshtastic 0.1.9 and Reticulum 0.1.2
+- **Add-ons with 0.1.50:** Community 0.1.0, Meshtastic 0.2.0 and Reticulum 0.1.2
 
 ## User guide
 
