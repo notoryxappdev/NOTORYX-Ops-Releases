@@ -122,3 +122,26 @@ Open an issue on this repo.
 
 ---
 🛠️ AI-assisted: built with Anthropic's Claude, directed and reviewed by [BaconDisk22](https://github.com/BaconDisk22). Checked by automated tests and CI; review before relying on it.
+
+<!-- disclaimer:start -->
+## Disclaimer
+
+### Radio use and FCC rules
+
+NOTORYX Ops is software that controls a radio. It doesn't certify a transmitter, grant a license or decide whether a setting is legal. You are responsible for what your radio transmits. Before you transmit, check your exact radio, antenna, firmware, settings and region against the manufacturer's instructions and the rules that apply to you. A region, a preset or a channel name in the app, or a frequency such as 915 MHz, is not proof of compliance.
+
+- **United States, license-free use (FCC Part 15):** check the equipment authorization for your device and follow its conditions on antenna, power, installation and RF exposure. Being inside 902–928 MHz doesn't make every radio, antenna, power level, bandwidth or operating mode legal. Part 15 devices must not cause harmful interference and must accept any they receive. If the FCC tells you to stop because of harmful interference, stop until it is fixed.
+- **Amateur radio (FCC Part 97):** if you operate under amateur rules instead, you need the right license and must follow the rules on bands, station identification and permitted traffic. Messages encoded to obscure their meaning are restricted, so don't assume that mesh encryption is allowed on amateur bands. SARNEG code words hide meaning too, so don't use them on amateur bands.
+- **Outside the United States:** follow your own regulator. Frequencies, power, antenna limits, permitted modes and duty-cycle limits differ, so don't copy settings from another country without checking.
+- **Automatic transmissions:** timed repeater checks and the Meshtastic bridge transmit by themselves once you turn them on. Only manage repeaters you own or have permission to manage.
+
+Official references: [FCC equipment authorization search](https://apps.fcc.gov/oetcf/eas/reports/GenericSearch.cfm), [47 CFR § 15.5 (Part 15 conditions)](https://www.ecfr.gov/current/title-47/section-15.5), [§ 15.203 (antennas)](https://www.ecfr.gov/current/title-47/section-15.203), [§ 15.247 (spread-spectrum and digitally modulated devices)](https://www.ecfr.gov/current/title-47/section-15.247) and [§ 97.113 (prohibited amateur transmissions)](https://www.ecfr.gov/current/title-47/section-97.113). This is general information, not legal advice or a ruling on your equipment.
+
+### Privacy and limits
+
+- **Off-grid doesn't mean anonymous.** The map, packet feed and messages can show other people's names, positions and traffic. Before you share an export, log or screenshot, take out private messages, node IDs, addresses, locations and keys.
+- **Your data.** Settings and station data are stored on the computer that runs the station. Map tiles, CoreScope servers, MQTT brokers, alerts and live network stats contact outside services when you use them. Don't put the dashboard on the public internet without protecting it.
+- **Estimates only.** Coverage, line of sight and relay suggestions are predictions, not measurements.
+- **Testing is limited.** These are test builds. The SOS alarm with messages from the phone apps and the fleet tools on real repeaters haven't been checked on hardware.
+- **Not for emergencies or life safety.** SOS, check-ins and alerts only reach people on the mesh who are in range. They don't contact 911 or any emergency service, and delivery is never guaranteed. Carry another way to call for help, such as a phone, a satellite messenger or a locator beacon.
+<!-- disclaimer:end -->
