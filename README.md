@@ -31,6 +31,7 @@ Screenshots are from demo mode with made-up nodes, in the BLACKOUT look.
 
 **On 0.1.29 to 0.1.38? Install the newest version by hand once.** Those versions look for updates in an old place that stops at 0.1.38, so they say they are up to date when they aren't. From 0.1.40 on, updates come from this page.
 
+- **[NOTORYX Ops 0.1.55 test 55](../../releases/tag/v0.1.55-test.55)** (2 January 2027): Reticulum add-on 0.1.3, which no longer fills the station log on a Mac with VPNs or other virtual connections. If you use the add-on, update it too. Checked with real Reticulum on a Mac, not yet by exchanging messages with another Reticulum user
 - **[NOTORYX Ops 0.1.54 test 54](../../releases/tag/v0.1.54-test.54)** (1 January 2027): Mesh Doctor counts only repeaters your station has heard when it looks for shared repeater IDs, and the prefix clash alert no longer lists your own repeater among the others. Checked on a copy of a busy station's data, not yet with a live radio
 - **[NOTORYX Ops 0.1.53 test 53](../../releases/tag/v0.1.53-test.53)** (1 January 2027): a Clear all button for alerts, and fixes for stations with a busy CoreScope server. The Link map draws its links again, the activity chart shows the right hours, the Nodes page no longer freezes, Channels loads quickly, and other people's observers no longer raise alerts. Checked on a copy of a busy station's data, not yet with a live radio
 - **[NOTORYX Ops 0.1.52 test 52](../../releases/tag/v0.1.52-test.52)** (1 January 2027): shorter pauses while statistics are made. Every 15 minutes the station could stop answering for up to 5 seconds. Measured on a copy of a station's database, not yet tried for long in the real app
@@ -60,7 +61,7 @@ Screenshots are from demo mode with made-up nodes, in the BLACKOUT look.
 - **[NOTORYX Ops 0.1.26 test 26](../../releases/tag/v0.1.26-test.26)** (28 November 2026): node telemetry history chart, reachability label on each node, Who Relays Me panel (which repeaters carry the station's traffic), relay attribution on received packets, battery % on nodes, RSSI and SNR on nodes and in the packet log, path trace map view, node clustering on the map, region labels on the map, and a contact-key change warning
 - **[NOTORYX Ops 0.1.24 test 25](../../releases/tag/v0.1.24-test.25)** (27 November 2026): Help › User Guide opens the public guide
 - **[NOTORYX Ops 0.1.23 test 24](../../releases/tag/v0.1.23-test.24)** (27 November 2026): Find a route lists the radio's contacts
-- **Add-ons with 0.1.54:** Community 0.1.0, Meshtastic 0.2.0 and Reticulum 0.1.2
+- **Add-ons with 0.1.55:** Community 0.1.0, Meshtastic 0.2.0 and Reticulum 0.1.3
 
 ## User guide
 
